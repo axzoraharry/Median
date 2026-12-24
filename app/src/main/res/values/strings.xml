@@ -1281,4 +1281,6 @@
     <string name="settings_value_mark_ad_hint">点选并隐藏网页元素</string>
     <string name="settings_value_off">已关闭</string>
     <string name="settings_value_on">已开启</string>
+    <string name="menu_item_wallet">钱包</string>
+    <string name="wallet_toast_open_failed">无法打开钱包：%1$s</string>
 </resources>
