@@ -6075,7 +6075,7 @@ public final class MainActivity extends Activity implements Runnable {
                 BrowserIconView.DOWNLOAD, BrowserIconView.BOOKMARK, BrowserIconView.SHIELD,
                 BrowserIconView.DESKTOP, BrowserIconView.APPEARANCE, BrowserIconView.SHIELD,
                 BrowserIconView.PAGE_TOOLS, BrowserIconView.QR, BrowserIconView.PRIVATE,
-                BrowserIconView.SHIELD
+                BrowserIconView.LOCK
         };
         // 添加书签 / 页面工具 需要一张真实网页；在主页或内部页上直接置灰，
         // 而不是让用户点了以后收到「当前页面不能添加书签」这类事后报错。
