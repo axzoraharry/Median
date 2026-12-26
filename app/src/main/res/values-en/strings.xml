@@ -1268,4 +1268,6 @@
     <string name="settings_value_mark_ad_hint">Tap to hide page elements</string>
     <string name="settings_value_off">Off</string>
     <string name="settings_value_on">On</string>
+    <string name="menu_item_wallet">Wallet</string>
+    <string name="wallet_toast_open_failed">Unable to open wallet: %1$s</string>
 </resources>

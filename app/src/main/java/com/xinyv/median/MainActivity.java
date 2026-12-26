@@ -6067,13 +6067,15 @@ public final class MainActivity extends Activity implements Runnable {
                 getString(R.string.menu_item_ad_block),
                 getString(R.string.menu_item_page_tools),
                 getString(R.string.menu_item_scan_qr),
-                getString(R.string.menu_item_private_window)
+                getString(R.string.menu_item_private_window),
+                getString(R.string.menu_item_wallet)
         };
         int[] icons = new int[] {
                 BrowserIconView.PLUS, BrowserIconView.TABS, BrowserIconView.HISTORY,
                 BrowserIconView.DOWNLOAD, BrowserIconView.BOOKMARK, BrowserIconView.SHIELD,
                 BrowserIconView.DESKTOP, BrowserIconView.APPEARANCE, BrowserIconView.SHIELD,
-                BrowserIconView.PAGE_TOOLS, BrowserIconView.QR, BrowserIconView.PRIVATE
+                BrowserIconView.PAGE_TOOLS, BrowserIconView.QR, BrowserIconView.PRIVATE,
+                BrowserIconView.LOCK
         };
         // 添加书签 / 页面工具 需要一张真实网页；在主页或内部页上直接置灰，
         // 而不是让用户点了以后收到「当前页面不能添加书签」这类事后报错。
@@ -6086,7 +6088,7 @@ public final class MainActivity extends Activity implements Runnable {
                 SHEET_ROW_ACTION,
                 adBlockEnabled ? SHEET_ROW_TOGGLE_ON : SHEET_ROW_TOGGLE_OFF,
                 pageActionsAvailable ? SHEET_ROW_NAVIGATE : SHEET_ROW_DISABLED,
-                SHEET_ROW_ACTION, SHEET_ROW_ACTION
+                SHEET_ROW_ACTION, SHEET_ROW_ACTION, SHEET_ROW_NAVIGATE
         };
         showDashboardSheet("Median", subtitle, items, icons, kinds, 3,
                 new int[] { 0, 6, 9 }, new String[] { getString(R.string.menu_section_common), getString(R.string.menu_section_quick_toggles), getString(R.string.menu_section_tools) },
@@ -6127,6 +6129,7 @@ public final class MainActivity extends Activity implements Runnable {
                     case 9: showPageTools(); break;
                     case 10: startQrScan(); break;
                     case 11: openPrivateWindow(); break;
+                    case 12: showWallet(); break;
                     default: break;
                 }
             }
@@ -9676,6 +9679,11 @@ public final class MainActivity extends Activity implements Runnable {
     private void showDownloadCenter() {
         try { startActivity(new Intent(this, DownloadCenterActivity.class)); }
         catch (RuntimeException error) { toast(getString(R.string.downloads_toast_open_center_failed, safeMessage(error))); }
+    }
+
+    private void showWallet() {
+        try { startActivity(new Intent(this, WalletActivity.class)); }
+        catch (RuntimeException error) { toast(getString(R.string.wallet_toast_open_failed, safeMessage(error))); }
     }
 
     private String downloadPolicySummary() {

@@ -138,7 +138,12 @@ selftest_inferred_sources() {  # $1=自测名 $2=自测源码路径：被引用�
 import os, re, sys
 name, src_dir, test_src = sys.argv[1], sys.argv[2], sys.argv[3]
 base = name[:-len("SelfTest")] if name.endswith("SelfTest") else name
-available = {f[:-5] for f in os.listdir(src_dir) if f.endswith(".java")}
+class_paths = {}
+for root, _dirs, files in os.walk(src_dir):
+    for f in files:
+        if f.endswith(".java"):
+            class_paths.setdefault(f[:-5], os.path.join(root, f))
+available = set(class_paths)
 CAP = 40
 
 
@@ -162,13 +167,13 @@ selected |= referenced(test_src)
 while True:
     added = set()
     for cls in sorted(selected):
-        added |= referenced(os.path.join(src_dir, cls + ".java"))
+        added |= referenced(class_paths[cls])
     grown = added - selected
     if not grown or len(selected | grown) > CAP:
         break
     selected |= grown
 for word in sorted(selected):
-    print(os.path.join(src_dir, word + ".java"))
+    print(class_paths[word])
 PY
 }
 write_android_stubs() {  # $1=输出目录，其余=参与编译的源码：按其中的 R.<type>.<name> 引用生成最小 R/BuildConfig
